@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Master Player and Song Play Controllers — mrbmulti documentation">
+ <meta name="color-scheme" content="light dark">
+ <title>Master Player and Song Play Controllers · mrbmulti</title>
+ <link rel="stylesheet" href="../assets/site.css">
+ <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="site">
+<aside class="sidebar" id="site-navigation" aria-label="Main navigation">
+ <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">m</span><span><span class="brand-name">mrbmulti</span><span class="brand-caption">Documentation system</span></span></a>
+ <form class="sidebar-search" action="../search.html" method="get" role="search"><label for="sidebar-query">Search documentation</label><input id="sidebar-query" data-search-side name="q" type="search" placeholder="Search documentation /" autocomplete="off"></form>
+ <nav class="nav-group" aria-label="Start"><h2 class="nav-heading">Start</h2><div class="nav-links"><a href="../index.html"><span>Overview</span></a><a href="../search.html"><span>Search documents</span></a><a href="index.html"><span>Original documentation index</span></a></div></nav><nav class="nav-group" aria-label="System architecture"><h2 class="nav-heading">System architecture</h2><div class="nav-links"><a href="01_overall_architecture.html"><span class="nav-num">01</span><span>Overall Architecture</span></a><a href="02_go_server.html"><span class="nav-num">02</span><span>Go Server</span></a><a href="03_public_content.html"><span class="nav-num">03</span><span>Public Content</span></a><a href="04_library_data.html"><span class="nav-num">04</span><span>Library Data</span></a><a href="05_cache_storage.html"><span class="nav-num">05</span><span>Cache Storage</span></a><a href="06_ui_navigation.html"><span class="nav-num">06</span><span>Ui Navigation</span></a><a href="07_session_state.html"><span class="nav-num">07</span><span>Session State</span></a><a href="08_control_bus.html"><span class="nav-num">08</span><span>Control Bus</span></a><a href="09_player_queue.html"><span class="nav-num">09</span><span>Player Queue</span></a><a href="10_platform_audio.html"><span class="nav-num">10</span><span>Platform Audio</span></a><a href="11_lan_communication.html"><span class="nav-num">11</span><span>Lan Communication</span></a><a href="12_device_registration.html"><span class="nav-num">12</span><span>Device Registration</span></a><a href="13_messaging.html"><span class="nav-num">13</span><span>Messaging</span></a><a href="14_classroom_control.html"><span class="nav-num">14</span><span>Classroom Control</span></a><a href="15_android_wrapper.html"><span class="nav-num">15</span><span>Android Wrapper</span></a><a href="16_desktop_wrapper.html"><span class="nav-num">16</span><span>Desktop Wrapper</span></a><a href="17_security_access.html"><span class="nav-num">17</span><span>Security Access</span></a><a href="18_data_formats.html"><span class="nav-num">18</span><span>Data Formats</span></a></div></nav><nav class="nav-group" aria-label="Head and runtime design"><h2 class="nav-heading">Head and runtime design</h2><div class="nav-links"><a href="19_head_manager.html"><span class="nav-num">19</span><span>Head Manager</span></a><a href="20_ui_state_theme_typography.html"><span class="nav-num">20</span><span>Ui State Theme Typography</span></a><a href="21_tray_listeners.html"><span class="nav-num">21</span><span>Tray Listeners</span></a><a href="22_common_page_shell.html"><span class="nav-num">22</span><span>Common Page Shell</span></a><a href="23_head_modules_layout.html"><span class="nav-num">23</span><span>Head Modules Layout</span></a><a href="24_nodes_source_envelope.html"><span class="nav-num">24</span><span>Nodes Source Envelope</span></a><a href="25_follow_heads_device_context.html"><span class="nav-num">25</span><span>Follow Heads Device Context</span></a><a href="26_json_head_navigation.html"><span class="nav-num">26</span><span>Json Head Navigation</span></a><a href="27_master_player_controller.html" aria-current="page"><span class="nav-num">27</span><span>Master Player Controller</span></a><a href="28_web_manager_config_tray.html"><span class="nav-num">28</span><span>Web Manager Config Tray</span></a><a href="29_content_link_contract.html"><span class="nav-num">29</span><span>Content Link Contract</span></a><a href="30_implementation_status.html"><span class="nav-num">30</span><span>Implementation Status</span></a><a href="31_runtime_pages_heads_player.html"><span class="nav-num">31</span><span>Runtime Pages Heads Player</span></a></div></nav><nav class="nav-group" aria-label="Reference"><h2 class="nav-heading">Reference</h2><div class="nav-links"><a href="modules/index.html"><span>Module directories</span></a><a href="../sources/docs/index.md"><span>Original sources</span></a></div></nav>
+</aside>
+<div class="main-col">
+ <header class="topbar"><button class="icon-btn menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="site-navigation">Menu</button><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Master Player and Song Play Controllers</span></nav><div class="top-actions"><button class="icon-btn" data-theme-button type="button">Dark theme</button></div></header>
+ <main id="main" class="page"><span class="page-kicker">System documentation</span><div class="article-layout"><div><article class="document doc-content"><h1 id="master-player-and-song-play-controllers">Master Player and Song Play Controllers<a class="heading-anchor" href="#master-player-and-song-play-controllers" aria-label="Link to Master Player and Song Play Controllers">#</a></h1>
+<h2 id="one-actual-player">One actual player<a class="heading-anchor" href="#one-actual-player" aria-label="Link to One actual player">#</a></h2>
+<p>There is one persistent <strong>Master Player</strong> for the running application session. It is the only head that owns actual playback state. Song heads do not create independent audio players.</p>
+<p>The Master Player owns:</p>
+<ul>
+<li>current track</li>
+<li>source envelope (<code>node + port + session</code>)</li>
+<li>queue</li>
+<li>current playback controls</li>
+<li>playlist relationships</li>
+</ul>
+<p>The Master Player is a singleton. Asking for another Player selects/reuses the existing Master Player rather than creating competing players.</p>
+<h2 id="song-play-controller">Song Play Controller<a class="heading-anchor" href="#song-play-controller" aria-label="Link to Song Play Controller">#</a></h2>
+<p>A song head can expose a Play Controller as one of its left/right child views. It uses that song's background and context but only sends commands to the Master Player.</p>
+<p>Initial commands are:</p>
+<ul>
+<li><strong>Play now</strong> — replace the Master's current track with this song</li>
+<li><strong>Play next</strong> — insert the song at the front of the Master queue</li>
+<li><strong>Add to end</strong> — append the song to the Master queue</li>
+<li><strong>Save to playlist</strong> — add the song to a named new or existing playlist</li>
+</ul>
+<p>The song controller is not important as a physical location after it sends the command. The Master Player remains the authoritative playback head and can be displayed on the same device or another device later.</p>
+<h2 id="media-source">Media source<a class="heading-anchor" href="#media-source" aria-label="Link to Media source">#</a></h2>
+<p>For a song reference such as <code>AAA</code>, the collection title comes from the parent JSON. The song JSON does not repeat that title. The MP3 filename is obtained from the song's <code>media</code> array and resolves under the source node's <code>/mp3/</code> directory. The implicit background resolves as <code>/backgrounds/AAA.jpg</code>.</p>
+<div class="article-actions"><a href="../sources/docs/27_master_player_controller.md">View original Markdown</a><a href="#main" onclick="window.print();return false">Print page</a></div></article><nav class="prevnext" aria-label="Previous and next pages"><a href="26_json_head_navigation.html"><small>Previous document</small>JSON-Owned Heads and Navigation</a><a href="28_web_manager_config_tray.html"><small>Next document</small>Web Manager Configuration and Tray</a></nav><div class="site-footer">mrbmulti documentation · Local, portable HTML · Original source files retained</div></div><aside class="page-toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><a href="#one-actual-player" data-level="2">One actual player</a><a href="#song-play-controller" data-level="2">Song Play Controller</a><a href="#media-source" data-level="2">Media source</a></aside></div></main>
+</div>
+</div>
+</body>
+</html>

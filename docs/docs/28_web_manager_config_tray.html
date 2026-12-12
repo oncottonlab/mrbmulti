@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Web Manager Configuration and Tray — mrbmulti documentation">
+ <meta name="color-scheme" content="light dark">
+ <title>Web Manager Configuration and Tray · mrbmulti</title>
+ <link rel="stylesheet" href="../assets/site.css">
+ <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="site">
+<aside class="sidebar" id="site-navigation" aria-label="Main navigation">
+ <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">m</span><span><span class="brand-name">mrbmulti</span><span class="brand-caption">Documentation system</span></span></a>
+ <form class="sidebar-search" action="../search.html" method="get" role="search"><label for="sidebar-query">Search documentation</label><input id="sidebar-query" data-search-side name="q" type="search" placeholder="Search documentation /" autocomplete="off"></form>
+ <nav class="nav-group" aria-label="Start"><h2 class="nav-heading">Start</h2><div class="nav-links"><a href="../index.html"><span>Overview</span></a><a href="../search.html"><span>Search documents</span></a><a href="index.html"><span>Original documentation index</span></a></div></nav><nav class="nav-group" aria-label="System architecture"><h2 class="nav-heading">System architecture</h2><div class="nav-links"><a href="01_overall_architecture.html"><span class="nav-num">01</span><span>Overall Architecture</span></a><a href="02_go_server.html"><span class="nav-num">02</span><span>Go Server</span></a><a href="03_public_content.html"><span class="nav-num">03</span><span>Public Content</span></a><a href="04_library_data.html"><span class="nav-num">04</span><span>Library Data</span></a><a href="05_cache_storage.html"><span class="nav-num">05</span><span>Cache Storage</span></a><a href="06_ui_navigation.html"><span class="nav-num">06</span><span>Ui Navigation</span></a><a href="07_session_state.html"><span class="nav-num">07</span><span>Session State</span></a><a href="08_control_bus.html"><span class="nav-num">08</span><span>Control Bus</span></a><a href="09_player_queue.html"><span class="nav-num">09</span><span>Player Queue</span></a><a href="10_platform_audio.html"><span class="nav-num">10</span><span>Platform Audio</span></a><a href="11_lan_communication.html"><span class="nav-num">11</span><span>Lan Communication</span></a><a href="12_device_registration.html"><span class="nav-num">12</span><span>Device Registration</span></a><a href="13_messaging.html"><span class="nav-num">13</span><span>Messaging</span></a><a href="14_classroom_control.html"><span class="nav-num">14</span><span>Classroom Control</span></a><a href="15_android_wrapper.html"><span class="nav-num">15</span><span>Android Wrapper</span></a><a href="16_desktop_wrapper.html"><span class="nav-num">16</span><span>Desktop Wrapper</span></a><a href="17_security_access.html"><span class="nav-num">17</span><span>Security Access</span></a><a href="18_data_formats.html"><span class="nav-num">18</span><span>Data Formats</span></a></div></nav><nav class="nav-group" aria-label="Head and runtime design"><h2 class="nav-heading">Head and runtime design</h2><div class="nav-links"><a href="19_head_manager.html"><span class="nav-num">19</span><span>Head Manager</span></a><a href="20_ui_state_theme_typography.html"><span class="nav-num">20</span><span>Ui State Theme Typography</span></a><a href="21_tray_listeners.html"><span class="nav-num">21</span><span>Tray Listeners</span></a><a href="22_common_page_shell.html"><span class="nav-num">22</span><span>Common Page Shell</span></a><a href="23_head_modules_layout.html"><span class="nav-num">23</span><span>Head Modules Layout</span></a><a href="24_nodes_source_envelope.html"><span class="nav-num">24</span><span>Nodes Source Envelope</span></a><a href="25_follow_heads_device_context.html"><span class="nav-num">25</span><span>Follow Heads Device Context</span></a><a href="26_json_head_navigation.html"><span class="nav-num">26</span><span>Json Head Navigation</span></a><a href="27_master_player_controller.html"><span class="nav-num">27</span><span>Master Player Controller</span></a><a href="28_web_manager_config_tray.html" aria-current="page"><span class="nav-num">28</span><span>Web Manager Config Tray</span></a><a href="29_content_link_contract.html"><span class="nav-num">29</span><span>Content Link Contract</span></a><a href="30_implementation_status.html"><span class="nav-num">30</span><span>Implementation Status</span></a><a href="31_runtime_pages_heads_player.html"><span class="nav-num">31</span><span>Runtime Pages Heads Player</span></a></div></nav><nav class="nav-group" aria-label="Reference"><h2 class="nav-heading">Reference</h2><div class="nav-links"><a href="modules/index.html"><span>Module directories</span></a><a href="../sources/docs/index.md"><span>Original sources</span></a></div></nav>
+</aside>
+<div class="main-col">
+ <header class="topbar"><button class="icon-btn menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="site-navigation">Menu</button><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Web Manager Configuration and Tray</span></nav><div class="top-actions"><button class="icon-btn" data-theme-button type="button">Dark theme</button></div></header>
+ <main id="main" class="page"><span class="page-kicker">System documentation</span><div class="article-layout"><div><article class="document doc-content"><h1 id="web-manager-configuration-and-tray">Web Manager Configuration and Tray<a class="heading-anchor" href="#web-manager-configuration-and-tray" aria-label="Link to Web Manager Configuration and Tray">#</a></h1>
+<h2 id="one-application-one-tray">One application, one tray<a class="heading-anchor" href="#one-application-one-tray" aria-label="Link to One application, one tray">#</a></h2>
+<p>There is one application executable and one tray control surface. The tray is a client/controller of application-owned state; the application does not depend on the tray remaining present.</p>
+<p>A normal left click on the tray icon launches/opens the application. Right click opens the tray menu.</p>
+<h2 id="tray-identity-block">Tray identity block<a class="heading-anchor" href="#tray-identity-block" aria-label="Link to Tray identity block">#</a></h2>
+<p>The non-clickable identity block reports:</p>
+<ul>
+<li>application name/version/subtitle</li>
+<li>working/project path</li>
+<li>settings JSON path</li>
+<li>last error</li>
+<li>last action</li>
+<li>My Port state and its configured port</li>
+<li>All Users Port state and its configured port, even when OFF</li>
+<li>active node / source session</li>
+</ul>
+<p><code>Launch Web</code> is the first clickable command. <code>Stop</code> is always the final menu command and shuts the listeners before the process exits.</p>
+<h2 id="listener-persistence">Listener persistence<a class="heading-anchor" href="#listener-persistence" aria-label="Link to Listener persistence">#</a></h2>
+<p>The settings JSON remembers both listener <strong>port numbers</strong>. My Port starts automatically. All Users Port always starts OFF on every application launch; remembering a public port number does not mean the listener is active.</p>
+<p>The public listener is LAN access only. The application does not configure router port forwarding or internet exposure.</p>
+<h2 id="browser-configuration-page">Browser configuration page<a class="heading-anchor" href="#browser-configuration-page" aria-label="Link to Browser configuration page">#</a></h2>
+<p><code>/settings/config</code> is the Web Manager presentation of the application settings JSON. It includes:</p>
+<ul>
+<li>remembered listener ports</li>
+<li>global appearance defaults</li>
+<li>node appearance/default overrides</li>
+<li>reserved per-user/per-node settings structure</li>
+<li>current JSON presentation for inspection</li>
+</ul>
+<p>The tray's <code>View Config</code> opens this web page, not the raw local file.</p>
+<h2 id="appearance-scope">Appearance scope<a class="heading-anchor" href="#appearance-scope" aria-label="Link to Appearance scope">#</a></h2>
+<p>Appearance belongs to a node, never to an individual head. All heads carrying Node 01 use Node 01 appearance. Another node can use another appearance.</p>
+<p>The node Appearance head edits:</p>
+<ul>
+<li>theme</li>
+<li>body font role</li>
+<li>display font role</li>
+<li>font scale</li>
+<li>portrait head width</li>
+<li>portrait head height</li>
+<li>touch interaction flag</li>
+</ul>
+<p>The complete theme catalogue is retained. The initial catalogue contains the 47 supplied palettes rather than a reduced sample set.</p>
+<div class="article-actions"><a href="../sources/docs/28_web_manager_config_tray.md">View original Markdown</a><a href="#main" onclick="window.print();return false">Print page</a></div></article><nav class="prevnext" aria-label="Previous and next pages"><a href="27_master_player_controller.html"><small>Previous document</small>Master Player and Song Play Controllers</a><a href="29_content_link_contract.html"><small>Next document</small>Content Link Contract</a></nav><div class="site-footer">mrbmulti documentation · Local, portable HTML · Original source files retained</div></div><aside class="page-toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><a href="#one-application-one-tray" data-level="2">One application, one tray</a><a href="#tray-identity-block" data-level="2">Tray identity block</a><a href="#listener-persistence" data-level="2">Listener persistence</a><a href="#browser-configuration-page" data-level="2">Browser configuration page</a><a href="#appearance-scope" data-level="2">Appearance scope</a></aside></div></main>
+</div>
+</div>
+</body>
+</html>
